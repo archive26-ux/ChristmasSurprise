@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1428">
+
 <title>Christmas Magic ✨</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -28,19 +29,20 @@ body {
     overflow-x: hidden;
 }
 
+/* SNOW */
 .snow {
     position: fixed;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
-    z-index: 5;
+    z-index: 10;
 }
 
 .snowflake {
     position: absolute;
     top: -30px;
     color: white;
-    opacity: 0.8;
+    opacity: 0.85;
     text-shadow: 0 0 8px white;
     animation: snowfall linear infinite;
 }
@@ -58,6 +60,7 @@ body {
     }
 }
 
+/* MAIN CARD */
 .main-card {
     position: relative;
     width: 100%;
@@ -65,16 +68,27 @@ body {
     min-height: 880px;
     border: 1px solid rgba(231, 207, 153, 0.65);
     border-radius: 30px;
+
     background:
-        radial-gradient(ellipse at top, #1a2946 0%, #101c35 55%, #0c172c 100%);
+        radial-gradient(
+            ellipse at top,
+            #1a2946 0%,
+            #101c35 55%,
+            #0c172c 100%
+        );
+
     box-shadow: 0 0 35px rgba(0,0,0,0.4);
+
     padding: 38px 20px 30px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
     overflow: hidden;
 }
 
+/* TITLE */
 .subtitle {
     font-size: 14px;
     letter-spacing: 5px;
@@ -89,9 +103,11 @@ h1 {
     font-weight: 900;
     text-align: center;
     color: #ffdf91;
+
     text-shadow:
         0 0 8px #ffdc8a,
         0 0 22px rgba(255, 210, 110, 0.65);
+
     margin-bottom: 25px;
 }
 
@@ -102,6 +118,7 @@ h1 {
     margin-bottom: 28px;
 }
 
+/* COUNTDOWN */
 .countdown {
     width: 100%;
     display: grid;
@@ -118,6 +135,7 @@ h1 {
     padding: 17px 3px 13px;
     text-align: center;
     background: rgba(5, 13, 28, 0.3);
+
     box-shadow: 0 0 12px rgba(233, 204, 143, 0.08);
 }
 
@@ -137,39 +155,7 @@ h1 {
     color: #f5e9cd;
 }
 
-.video-container {
-    width: 88%;
-    max-width: 290px;
-    aspect-ratio: 9 / 16;
-    position: relative;
-    margin: 0 auto 25px;
-    border: 1px solid #e9d19a;
-    border-radius: 19px;
-    overflow: hidden;
-    background: #101a31;
-    box-shadow:
-        0 0 20px rgba(232, 198, 120, 0.18),
-        0 0 40px rgba(0, 0, 0, 0.3);
-}
-
-.video-container video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.footer {
-    margin-top: auto;
-    padding-top: 20px;
-    text-align: center;
-    font-size: 21px;
-    letter-spacing: 0.5px;
-    color: #f7e8c6;
-    text-shadow: 0 0 10px rgba(255, 221, 150, 0.3);
-}
-
+/* NEW YEAR */
 .new-year {
     display: none;
     text-align: center;
@@ -182,11 +168,62 @@ h1 {
 }
 
 @keyframes glow {
-    from { opacity: 0.7; transform: scale(0.98); }
-    to { opacity: 1; transform: scale(1.03); }
+    from {
+        opacity: 0.7;
+        transform: scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.03);
+    }
 }
 
+/* VIDEO FRAME */
+.video-container {
+    width: 88%;
+    max-width: 290px;
+    aspect-ratio: 9 / 16;
+
+    position: relative;
+    margin: 0 auto 25px;
+
+    border: 1px solid #e9d19a;
+    border-radius: 19px;
+    overflow: hidden;
+
+    background: #101a31;
+
+    box-shadow:
+        0 0 20px rgba(232, 198, 120, 0.18),
+        0 0 40px rgba(0, 0, 0, 0.3);
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: #101a31;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: auto;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 0.5px;
+    color: #f7e8c6;
+
+    text-shadow: 0 0 10px rgba(255, 221, 150, 0.3);
+}
+
+/* MOBILE */
 @media (max-width: 480px) {
+
     body {
         padding: 8px;
     }
@@ -226,7 +263,9 @@ h1 {
     }
 }
 
+/* SMALL PHONE */
 @media (max-height: 750px) and (max-width: 480px) {
+
     .main-card {
         min-height: auto;
     }
@@ -235,6 +274,7 @@ h1 {
         max-width: 220px;
     }
 }
+
 </style>
 </head>
 
@@ -253,6 +293,8 @@ h1 {
     <div class="decoration">
         ─── ✧ ❄ ✧ ───
     </div>
+
+    <!-- COUNTDOWN -->
 
     <div class="countdown" id="countdown">
 
@@ -278,11 +320,15 @@ h1 {
 
     </div>
 
+    <!-- NEW YEAR MESSAGE -->
+
     <div class="new-year" id="newYear">
         HAPPY NEW YEAR ✨
         <br>
         2027 ❤️
     </div>
+
+    <!-- CHRISTMAS VIDEO -->
 
     <div class="video-container">
 
@@ -292,10 +338,12 @@ h1 {
             muted
             loop
             playsinline
-            preload="auto">
+            webkit-playsinline
+            preload="auto"
+            controls>
 
             <source
-                <video id="christmasVideo" autoplay muted loop playsinline preload="auto">     <source src="./christmas-scene.mp4" type="video/mp4"> </video>"
+                src="./videos/christmas-scene.mp4"
                 type="video/mp4">
 
             Your browser does not support HTML video.
@@ -304,25 +352,32 @@ h1 {
 
     </div>
 
+    <!-- FOOTER -->
+
     <div class="footer">
         Something magical is waiting for you ✨
     </div>
 
 </main>
 
+
 <script>
 
-/* ==================================
-   LOCAL PHONE TIME COUNTDOWN
-================================== */
+/* =================================
+   COUNTDOWN - PHONE LOCAL TIME
+================================= */
 
-// Midnight on January 1, 2027,
-// using the visitor's own device timezone.
-const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
+// January 1, 2027 at midnight
+// Uses the visitor's phone timezone.
+
+const targetDate =
+    new Date(2027, 0, 1, 0, 0, 0).getTime();
+
 
 function updateCountdown() {
 
     const now = Date.now();
+
     const difference = targetDate - now;
 
     if (difference <= 0) {
@@ -333,12 +388,15 @@ function updateCountdown() {
         document.getElementById("seconds").textContent = "00";
 
         document.getElementById("countdown").style.display = "none";
+
         document.getElementById("newYear").style.display = "block";
 
         return;
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
 
     const hours = Math.floor(
         (difference / (1000 * 60 * 60)) % 24
@@ -351,6 +409,7 @@ function updateCountdown() {
     const seconds = Math.floor(
         (difference / 1000) % 60
     );
+
 
     document.getElementById("days").textContent =
         String(days).padStart(2, "0");
@@ -365,28 +424,35 @@ function updateCountdown() {
         String(seconds).padStart(2, "0");
 }
 
+
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
 
 
-/* ==================================
+/* =================================
    ANIMATED SNOW
-================================== */
+================================= */
 
-const snowContainer = document.getElementById("snow");
+const snowContainer =
+    document.getElementById("snow");
 
 const snowSymbols = ["❄", "❅", "❆", "✧"];
 
 for (let i = 0; i < 55; i++) {
 
-    const snowflake = document.createElement("span");
+    const snowflake =
+        document.createElement("span");
 
     snowflake.className = "snowflake";
 
     snowflake.textContent =
-        snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+        snowSymbols[
+            Math.floor(Math.random() * snowSymbols.length)
+        ];
 
-    snowflake.style.left = Math.random() * 100 + "%";
+    snowflake.style.left =
+        Math.random() * 100 + "%";
 
     snowflake.style.fontSize =
         (10 + Math.random() * 13) + "px";
@@ -401,24 +467,32 @@ for (let i = 0; i < 55; i++) {
 }
 
 
-/* ==================================
-   MOBILE VIDEO AUTOPLAY
-================================== */
+/* =================================
+   VIDEO PLAYBACK
+================================= */
 
-const video = document.getElementById("christmasVideo");
+const video =
+    document.getElementById("christmasVideo");
 
 video.muted = true;
 
 video.play().catch(() => {
-    // Some phones require a first user interaction
-    // before allowing video playback.
+    // If autoplay is blocked,
+    // use the video play button.
 });
 
-document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && video.paused) {
-        video.play().catch(() => {});
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        if (!document.hidden && video.paused) {
+
+            video.play().catch(() => {});
+
+        }
+
     }
-});
+);
 
 </script>
 
