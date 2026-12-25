@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1428">
-
 <title>Christmas Magic ✨</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -20,22 +19,23 @@
 body {
     min-height: 100vh;
     min-height: 100svh;
-    background: #0b1428;
+    padding: 15px;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 15px;
-    font-family: Georgia, serif;
+    background: #0b1428;
     color: white;
+    font-family: Georgia, serif;
     overflow-x: hidden;
 }
 
 .container {
     position: relative;
+    isolation: isolate;
     width: 100%;
     max-width: 480px;
-    min-height: 650px;
     height: min(92svh, 850px);
+    min-height: 570px;
     padding: 32px 20px 25px;
     border: 1px solid rgba(244,213,139,.5);
     border-radius: 27px;
@@ -53,7 +53,6 @@ body {
 /* TOP TEXT */
 
 .top-text {
-    font-family: Georgia, serif;
     font-size: 12px;
     letter-spacing: 5px;
     color: #f8edcf;
@@ -61,7 +60,7 @@ body {
     z-index: 2;
 }
 
-/* MAIN TITLE */
+/* TITLE */
 
 .title {
     font-family: 'Cinzel Decorative', Georgia, serif;
@@ -118,7 +117,7 @@ body {
     padding: 12px 3px 10px;
     border: 1px solid #f2d18c;
     border-radius: 14px;
-    background: rgba(8, 15, 32, .55);
+    background: rgba(8,15,32,.55);
     box-shadow: 0 0 15px #e9c77a22;
 }
 
@@ -129,6 +128,7 @@ body {
     font-weight: bold;
     color: #fff0c5;
     text-shadow: 0 0 12px #f4d58b;
+    font-variant-numeric: tabular-nums;
 }
 
 .unit {
@@ -138,35 +138,29 @@ body {
     margin-top: 5px;
 }
 
-/* VIDEO - SMALL CENTER SIZE */
+/* VIDEO */
 
 .video-container {
     position: relative;
     width: 100%;
     max-width: 400px;
     aspect-ratio: 16 / 9;
-    height: auto;
-    max-height: 235px;
     flex: 0 0 auto;
     margin: 32px auto 25px;
     border: 1px solid #e9c77a;
     border-radius: 16px;
     overflow: hidden;
     background: #101a31;
-    box-shadow:
-        0 0 20px #e9c77a33,
-        0 8px 25px #0008;
+    box-shadow: 0 0 20px #e9c77a33, 0 8px 25px #0008;
 }
 
 .video-container video {
     width: 100%;
     height: 100%;
     display: block;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
 }
-
-/* VIDEO MESSAGE */
 
 .video-message {
     position: absolute;
@@ -184,12 +178,9 @@ body {
 
 .bottom-text {
     margin-top: auto;
-    padding-top: 15px;
-    padding-bottom: 5px;
+    padding: 15px 0 5px;
     color: #f7eddb;
-    font-family: Georgia, serif;
     font-size: clamp(14px, 4vw, 17px);
-    letter-spacing: .3px;
     z-index: 2;
 }
 
@@ -292,7 +283,6 @@ body {
         width: 100%;
         max-width: 360px;
         aspect-ratio: 16 / 9;
-        max-height: 200px;
         margin: 35px auto 20px;
     }
 
@@ -315,7 +305,6 @@ body {
     .video-container {
         margin-top: 18px;
         margin-bottom: 12px;
-        max-height: 175px;
     }
 }
 </style>
@@ -326,8 +315,6 @@ body {
 <div class="container">
 
     <div class="snow" id="snow"></div>
-
-    <!-- TOP -->
 
     <div class="top-text">
         A LITTLE MOMENT OF WONDER
@@ -367,7 +354,7 @@ body {
 
     </div>
 
-    <!-- VIDEO IN THE MIDDLE -->
+    <!-- CHRISTMAS VIDEO -->
 
     <div class="video-container">
 
@@ -381,9 +368,14 @@ body {
             muted
             loop
             playsinline
-            preload="metadata">
+            webkit-playsinline
+            preload="auto">
 
-            <source src="videos/christmas-scene.mp4" type="video/mp4">
+            <!-- VIDEO IN ROOT FOLDER -->
+            <source src="./christmas-scene.mp4" type="video/mp4">
+
+            <!-- VIDEO IN ARABIC FOLDER -->
+            <source src="./%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA/christmas-scene.mp4" type="video/mp4">
 
         </video>
 
@@ -396,7 +388,7 @@ body {
         <span>✨</span>
     </div>
 
-    <!-- NEW YEAR MESSAGE -->
+    <!-- NEW YEAR -->
 
     <div class="new-year" id="newYear">
         HAPPY NEW YEAR
@@ -412,21 +404,26 @@ body {
 
 <script>
 
-// COUNTDOWN TO NEW YEAR 2027
+/* ==================================
+   COUNTDOWN TO JANUARY 1, 2027
+================================== */
 
-const targetDate = new Date("2027-01-01T00:00:00+01:00");
+const targetDate = new Date(2027, 0, 1, 0, 0, 0);
 
 function updateCountdown() {
 
     const now = new Date();
-    const difference = targetDate - now;
+
+    const difference = targetDate.getTime() - now.getTime();
 
     if (difference <= 0) {
 
         document.getElementById("countdown").style.display = "none";
+
         document.getElementById("title").style.display = "none";
 
         document.querySelector(".top-text").style.display = "none";
+
         document.querySelector(".decoration").style.display = "none";
 
         document.getElementById("newYear").style.display = "block";
@@ -437,18 +434,18 @@ function updateCountdown() {
         return;
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const days = Math.floor(difference / 86400000);
 
     const hours = Math.floor(
-        (difference / (1000 * 60 * 60)) % 24
+        (difference % 86400000) / 3600000
     );
 
     const minutes = Math.floor(
-        (difference / (1000 * 60)) % 60
+        (difference % 3600000) / 60000
     );
 
     const seconds = Math.floor(
-        (difference / 1000) % 60
+        (difference % 60000) / 1000
     );
 
     document.getElementById("days").textContent =
@@ -465,12 +462,16 @@ function updateCountdown() {
 }
 
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
 
 
-// VIDEO
+/* ==================================
+   VIDEO
+================================== */
 
 const video = document.getElementById("christmasVideo");
+
 const message = document.getElementById("videoMessage");
 
 video.addEventListener("loadeddata", function() {
@@ -479,11 +480,23 @@ video.addEventListener("loadeddata", function() {
 
 video.addEventListener("error", function() {
     message.style.display = "flex";
-    message.textContent = "Add your Christmas video ✨";
+    message.textContent = "Video not found - Check video filename";
+});
+
+video.play().catch(function() {
+    message.style.display = "flex";
+    message.textContent = "Tap to play the Christmas video ✨";
+});
+
+// Allow playing on mobile if autoplay is blocked
+video.addEventListener("click", function() {
+    video.play();
 });
 
 
-// ANIMATED SNOW
+/* ==================================
+   ANIMATED SNOW
+================================== */
 
 const snow = document.getElementById("snow");
 
