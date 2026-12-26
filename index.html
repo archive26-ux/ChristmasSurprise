@@ -35,7 +35,7 @@ canvas{pointer-events:none;z-index:5}
 </div>
 <script>
 // وضع التجربة: false = العداد فيه 10 ثواني برك / true = العداد الحقيقي حتى 1 جانفي 2027
-const TEST = true;
+const TEST = false;
 const target = TEST ? new Date(Date.now() + 10000) : new Date(2027, 0, 1, 0, 0, 0);
 let timer;
 function tick(){
