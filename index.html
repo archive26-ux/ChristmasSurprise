@@ -20,6 +20,9 @@ canvas{pointer-events:none;z-index:5}
 .glow{background:radial-gradient(circle,#ffd36b99,transparent 68%);animation:blink 1.8s ease-in-out infinite alternate}
 .star{background:radial-gradient(circle,#fff6c8cc,#ffd36b55 40%,transparent 70%)}
 @keyframes blink{from{opacity:.05}to{opacity:1}}
+#wish{position:absolute;left:5%;right:5%;top:45%;z-index:6;text-align:center;font-size:10cqw;font-weight:bold;color:#ffe9b0;background:#07102acc;border-radius:4cqw;padding:4cqw 0;text-shadow:0 0 4cqw #ffcf6b;opacity:0;transform:scale(.5);transition:.8s;pointer-events:none}
+#name{font-size:9cqw;margin-top:2cqw;color:#fff}
+#wish.show{opacity:1;transform:scale(1)}
 </style>
 </head>
 <body>
@@ -28,22 +31,45 @@ canvas{pointer-events:none;z-index:5}
 <i class="led" style="left:49.32%;top:36.13%;animation-delay:-0.0s;animation-duration:1.0s"></i><i class="led" style="left:45.90%;top:39.71%;animation-delay:-0.7s;animation-duration:1.3s"></i><i class="led" style="left:51.27%;top:40.69%;animation-delay:-1.4s;animation-duration:1.6s"></i><i class="led" style="left:54.69%;top:42.19%;animation-delay:-2.1s;animation-duration:1.9s"></i><i class="led" style="left:58.59%;top:41.67%;animation-delay:-0.5s;animation-duration:2.2s"></i><i class="led" style="left:42.97%;top:45.57%;animation-delay:-1.2s;animation-duration:1.0s"></i><i class="led" style="left:46.88%;top:45.25%;animation-delay:-1.9s;animation-duration:1.3s"></i><i class="led" style="left:51.76%;top:44.60%;animation-delay:-0.3s;animation-duration:1.6s"></i><i class="led" style="left:40.53%;top:49.48%;animation-delay:-1.0s;animation-duration:1.9s"></i><i class="led" style="left:43.95%;top:51.43%;animation-delay:-1.7s;animation-duration:2.2s"></i><i class="led" style="left:48.83%;top:54.04%;animation-delay:-0.1s;animation-duration:1.0s"></i><i class="led" style="left:54.69%;top:55.34%;animation-delay:-0.8s;animation-duration:1.3s"></i><i class="led" style="left:59.57%;top:56.64%;animation-delay:-1.5s;animation-duration:1.6s"></i><i class="led" style="left:64.45%;top:57.62%;animation-delay:-2.2s;animation-duration:1.9s"></i><i class="led" style="left:37.11%;top:55.99%;animation-delay:-0.6s;animation-duration:2.2s"></i><i class="led" style="left:39.06%;top:58.59%;animation-delay:-1.3s;animation-duration:1.0s"></i><i class="led" style="left:42.97%;top:59.57%;animation-delay:-2.0s;animation-duration:1.3s"></i><i class="led" style="left:48.83%;top:61.52%;animation-delay:-0.4s;animation-duration:1.6s"></i><i class="led" style="left:54.69%;top:63.48%;animation-delay:-1.1s;animation-duration:1.9s"></i><i class="led" style="left:60.55%;top:65.10%;animation-delay:-1.8s;animation-duration:2.2s"></i><i class="led" style="left:67.38%;top:65.76%;animation-delay:-0.2s;animation-duration:1.0s"></i><i class="led" style="left:33.69%;top:64.13%;animation-delay:-0.9s;animation-duration:1.3s"></i><i class="led" style="left:37.11%;top:67.38%;animation-delay:-1.6s;animation-duration:1.6s"></i><i class="led" style="left:41.02%;top:70.64%;animation-delay:-0.0s;animation-duration:1.9s"></i><i class="led" style="left:46.88%;top:71.61%;animation-delay:-0.7s;animation-duration:2.2s"></i><i class="led" style="left:53.22%;top:73.57%;animation-delay:-1.4s;animation-duration:1.0s"></i><i class="led" style="left:59.57%;top:74.22%;animation-delay:-2.1s;animation-duration:1.3s"></i><i class="led" style="left:65.43%;top:73.89%;animation-delay:-0.5s;animation-duration:1.6s"></i><i class="led" style="left:32.23%;top:72.92%;animation-delay:-1.2s;animation-duration:1.9s"></i><i class="led" style="left:35.16%;top:75.52%;animation-delay:-1.9s;animation-duration:2.2s"></i><i class="led" style="left:41.02%;top:77.80%;animation-delay:-0.3s;animation-duration:1.0s"></i><i class="led" style="left:46.88%;top:79.10%;animation-delay:-1.0s;animation-duration:1.3s"></i><i class="led" style="left:57.62%;top:78.12%;animation-delay:-1.7s;animation-duration:1.6s"></i><i class="led" style="left:68.36%;top:77.80%;animation-delay:-0.1s;animation-duration:1.9s"></i><i class="led" style="left:72.75%;top:76.82%;animation-delay:-0.8s;animation-duration:2.2s"></i><i class="led" style="left:57.62%;top:46.88%;animation-delay:-1.5s;animation-duration:1.0s"></i><i class="led" style="left:62.50%;top:50.46%;animation-delay:-2.2s;animation-duration:1.3s"></i><i class="led" style="left:34.18%;top:69.01%;animation-delay:-0.6s;animation-duration:1.6s"></i><i class="led" style="left:63.48%;top:69.01%;animation-delay:-1.3s;animation-duration:1.9s"></i><i class="led" style="left:45.41%;top:56.97%;animation-delay:-2.0s;animation-duration:2.2s"></i><i class="glow star" style="left:50.10%;top:32.36%;width:13%;animation-delay:-0.0s"></i><i class="glow " style="left:77.83%;top:52.60%;width:7%;animation-delay:-0.4s"></i><i class="glow " style="left:74.02%;top:57.29%;width:6%;animation-delay:-0.8s"></i><i class="glow " style="left:79.98%;top:57.29%;width:6%;animation-delay:-1.2000000000000002s"></i><i class="glow " style="left:18.36%;top:82.68%;width:11%;animation-delay:-1.6s"></i>
 <div class="count" id="count"><div class="box"><b id="d">00</b><span>Days</span></div><div class="box"><b id="h">00</b><span>Hours</span></div><div class="box"><b id="m">00</b><span>Minutes</span></div><div class="box"><b id="s">00</b><span>Seconds</span></div></div>
 <canvas id="snow"></canvas>
+<div id="wish">Happy Christmas<div id="name">&nbsp;</div></div>
 </div>
 <script>
-// العد التنازلي حتى 1 جانفي 2027 على 00:00 (الشهر 0 = جانفي)
-const target = new Date(2027, 0, 1, 0, 0, 0);
+// وضع التجربة: true = العداد فيه 10 ثواني برك / false = العداد الحقيقي حتى 1 جانفي 2027
+const TEST = true;
+const target = TEST ? new Date(Date.now() + 10000) : new Date(2027, 0, 1, 0, 0, 0);
+let timer;
 function tick(){
-  const left = target - new Date();
-  if (left <= 0) {
-    document.getElementById("count").innerHTML = '<div class="box done">Happy New Year ✨</div>';
-    clearInterval(timer);
-    return;
-  }
-  const v = {d: left/86400000, h: left/3600000%24, m: left/60000%60, s: left/1000%60};
+  const left = Math.max(0, Math.ceil((target - new Date()) / 1000));
+  const v = {d: left/86400, h: left/3600%24, m: left/60%60, s: left%60};
   for (const k in v) document.getElementById(k).textContent = String(Math.floor(v[k])).padStart(2,"0");
+  if (left === 0) { clearInterval(timer); party(); }
 }
-const timer = setInterval(tick, 1000);
-tick();
+
+// الألعاب النارية
+let sparks = [];
+function boom(){
+  const px = .15 + Math.random()*.7, py = .12 + Math.random()*.45, hue = Math.random()*360;
+  for (let i = 0; i < 70; i++) {
+    const a = Math.random()*6.28, sp = 1 + Math.random()*3.5;
+    sparks.push({x:px*c.width, y:py*c.height, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:1, hue});
+  }
+}
+function party(){
+  document.getElementById("wish").classList.add("show");
+  boom();
+  // النجمة تبان الأولى، ومن بعدها الاسم حرف بحرف
+  const el = document.getElementById("name"), name = "Rahim";
+  let n = 0;
+  setTimeout(() => {
+    el.textContent = "★ ";
+    const type = setInterval(() => {
+      el.textContent = "★ " + name.slice(0, ++n);
+      if (n === name.length) { el.textContent += " ★"; clearInterval(type); }
+    }, 350);
+  }, 1500);
+  const fire = setInterval(boom, 450);
+  setTimeout(() => { clearInterval(fire); location.href = "page2.html"; }, 7000);
+}
 
 // الثلج
 const c = document.getElementById("snow"), x = c.getContext("2d");
@@ -61,9 +87,18 @@ function draw(t){
     x.arc(f.x*c.width + Math.sin(t/900+f.p)*8, f.y*c.height, f.r, 0, 7);
     x.fill();
   }
+  for (const p of sparks) {
+    p.x += p.vx; p.y += p.vy; p.vy += .03; p.life -= .012;
+    x.globalAlpha = Math.max(p.life, 0);
+    x.fillStyle = "hsl(" + p.hue + ",100%,65%)";
+    x.beginPath(); x.arc(p.x, p.y, 2.5, 0, 7); x.fill();
+  }
+  sparks = sparks.filter(p => p.life > 0);
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
+timer = setInterval(tick, 1000);
+tick();
 </script>
 </body>
 </html>
